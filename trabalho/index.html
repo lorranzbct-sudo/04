@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cervejaria Mestra | A Arte da Cerveja Artesanal</title>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+       
+
+        :root {
+            --cor-primaria: #4E342E; 
+            --cor-secundaria: #FFB300; 
+            --cor-fundo: #1E1E1E; 
+            --cor-texto-claro: #F5F5F5;
+            --cor-acento: #C0CA33
+            --font-principal: 'Inter', sans-serif;
+        }
+
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-principal);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto-claro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, serif;
+            color: var(--cor-secundaria);
+            text-align: center;
+            margin-bottom: 0.5em;
+        }
+
+        h2 { font-size: 2.5em; }
+        h3 { font-size: 1.5em; }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--cor-secundaria);
+            color: var(--cor-fundo);
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn:hover {
+            background-color: #FFD54F; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 179, 0, 0.4);
+        }
+
+        
+        header {
+            background-color: var(--cor-primaria);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            padding: 10px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--cor-secundaria);
+            text-decoration: none;
+        }
+
+       
+        .menu-toggle {
+            display: block; 
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--cor-texto-claro);
+        }
+
+       
+        nav ul {
+            list-style: none;
+            position: absolute;
+            top: 100%; 
+            left: 0;
+            width: 100%;
+            background-color: var(--cor-primaria);
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            display: none;
+            transition: max-height 0.3s ease-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        nav ul.active {
+            display: flex;
+            max-height: 300px;
+        }
+
+        nav ul li {
+            margin: 10px 0;
+        }
+
+        nav ul li a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+      
+        .hero {
+            background: url('https://placehold.co/1200x600/3E2723/FFF?text=A+Cervejaria+Mestra') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: var(--cor-texto-claro);
+            text-shadow: 2px 2px 5px var(--cor-fundo);
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+       
+        #produtos {
+            background-color: var(--cor-primaria);
+        }
+        .card-grid {
+            display: grid;
+            gap: 30px;
+            padding-top: 30px;
+         
+            grid-template-columns: 1fr;
+        }
+        .produto-card {
+            background-color: var(--cor-fundo);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+        .produto-card:hover {
+            transform: translateY(-5px);
+            border-top: 3px solid var(--cor-secundaria);
+        }
+        .produto-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .produto-card h3 {
+            color: var(--cor-secundaria);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+        .produto-card .preco {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--cor-acento);
+            margin: 15px 0;
+        }
+
+        #sobre .content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+     
+        #contato {
+            background-color: var(--cor-fundo);
+            padding-bottom: 80px;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 40px;
+            padding-top: 30px;
+         
+            grid-template-columns: 1fr;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--cor-secundaria);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--cor-primaria);
+            border-radius: 5px;
+            background-color: #333;
+            color: var(--cor-texto-claro);
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .info-card {
+            background-color: var(--cor-primaria);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .info-card h3 {
+            color: var(--cor-acento);
+            margin-bottom: 15px;
+        }
+        .info-card p {
+            margin-bottom: 10px;
+        }
+
+       
+        footer {
+            background-color: #000;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 2px solid var(--cor-secundaria);
+        }
+        .social-links a {
+            color: var(--cor-texto-claro);
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: var(--cor-secundaria);
+        }
+        footer p {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.is-visible {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--cor-primaria);
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            transform: translateY(-50px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal.is-visible .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-content h3 {
+            color: var(--cor-secundaria);
+            margin-bottom: 20px;
+        }
+
+        .modal-content .close-btn {
+            float: right;
+            font-size: 1.5em;
+            color: var(--cor-texto-claro);
+            cursor: pointer;
+            line-height: 1;
+        }
+        .modal-content .close-btn:hover {
+            color: var(--cor-acento);
+        }
+
+
+        @media (min-width: 601px) {
+            .hero h1 {
+                font-size: 4.5em;
+            }
+            .hero p {
+                font-size: 1.4em;
+            }
+
+            
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+          
+            .contact-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+       
+        @media (min-width: 1025px) {
+          
+            .menu-toggle {
+                display: none;
+            }
+            nav ul {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                max-height: none;
+                padding: 0;
+                width: auto;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            nav ul li a {
+                padding: 5px 0;
+            }
+
+            .hero h1 {
+                font-size: 5.5em;
+            }
+
+            
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+          
+            .contact-grid {
+                grid-template-columns: 1.5fr 1fr;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   
+    <header>
+        <div class="container navbar">
+            <div class="logo"><a href="#hero">Mestra Cervejaria</a></div>
+
+           
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#sobre">Nossa Arte</a></li>
+                    <li><a href="#produtos">Cervejas</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#" class="btn-cta btn">Reserve a Sua</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+     
+        <section class="hero" id="hero">
+            <div class="hero-content">
+               
+                <h1>O Malte e o Lúpulo se Encontram</h1>
+                <p>Descubra o sabor autêntico das nossas cervejas artesanais, feitas com paixão e os melhores ingredientes.</p>
+                <a href="#produtos" class="btn">Conheça Nossas Cervejas</a>
+            </div>
+        </section>
+
+       
+        <section id="sobre">
+            <div class="container">
+                <h2>Nossa História e Missão</h2>
+                <div class="content">
+                    <p>
+                        A Cervejaria Mestra nasceu de um sonho em transformar grãos, água e lúpulo em experiências inesquecíveis. Desde 2015, dedicamos cada brassagem à perfeição, respeitando as tradições cervejeiras, mas sempre buscando a inovação. Utilizamos apenas ingredientes selecionados para garantir um produto final que é puro sabor e arte.
+                    </p>
+                    <p>
+                        Nosso compromisso é com a qualidade. Venha nos visitar e sentir a verdadeira paixão pela cerveja artesanal em cada gole.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PRODUTOS/MENU (I.1 e I.2: section, article) -->
+        <section id="produtos">
+            <div class="container">
+                <h2>Nossas Cervejas Artesanais</h2>
+                <p>O que há de melhor no nosso barril: sabores para todos os paladares.</p>
+                
+                <div class="card-grid">
+                    <!-- Produto 1 (I.2: article) -->
+                    <article class="produto-card">
+                        <img src="https://placehold.co/400x200/5D4037/FFF?text=IPA+Aromatica" alt="Cerveja IPA">
+                        <h3>Mestra IPA</h3>
+                        <p>Uma India Pale Ale clássica, com amargor equilibrado e notas cítricas marcantes do lúpulo. Ideal para quem busca intensidade.</p>
+                        <p class="preco">R$ 25,00</p>
+                        <button class="btn" onclick="openModal()">Pedir Agora</button>
+                    </article>
+
+                    
+                    <article class="produto-card">
+                        <img src="https://placehold.co/400x200/9E9D24/FFF?text=Weiss+Suave" alt="Cerveja Weiss">
+                        <h3>Weiss do Mestre</h3>
+                        <p>Leve e refrescante, esta Weissbier traz o tradicional aroma de cravo e banana. Perfeita para dias quentes.</p>
+                        <p class="preco">R$ 22,00</p>
+                        <button class="btn" onclick="openModal()">Pedir Agora</button>
+                    </article>
+
+              
+                    <article class="produto-card">
+                        <img src="https://placehold.co/400x200/263238/FFF?text=Stout+Intensa" alt="Cerveja Stout">
+                        <h3>Black Mamba Stout</h3>
+                        <p>Cerveja escura e robusta, com notas ricas de café e chocolate amargo. Encorpada e ideal para harmonizar com sobremesas.</p>
+                        <p class="preco">R$ 28,00</p>
+                        <button class="btn" onclick="openModal()">Pedir Agora</button>
+                    </article>
+
+                 
+                    <article class="produto-card">
+                        <img src="https://placehold.co/400x200/FFD54F/333?text=Lager+Clara" alt="Cerveja Lager">
+                        <h3>Pilsen Clássica</h3>
+                        <p>Uma Lager de baixa fermentação, clara, cristalina e com sabor suave. O pão líquido para qualquer momento.</p>
+                        <p class="preco">R$ 20,00</p>
+                        <button class="btn" onclick="openModal()">Pedir Agora</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="contato">
+            <div class="container">
+                <h2>Fale Conosco e Faça seu Pedido</h2>
+
+                <div class="contact-grid">
+                   
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        
+                        <div class="form-group">
+                            <label for="nome">Seu Nome:</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Ex: João da Silva">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Seu E-mail:</label>
+                            <input type="email" id="email" name="email" required placeholder="contato@exemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="assunto">Assunto/Pedido:</label>
+                            <input type="text" id="assunto" name="assunto" required placeholder="Ex: Cotação para evento / Reserva de barril">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem:</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Detalhes do seu pedido ou dúvida."></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Contato</button>
+                    </form>
+
+                    <!-- Informações de Contato -->
+                    <div class="info-card">
+                        <h3>Onde nos Encontrar</h3>
+                        <p><i class="fas fa-map-marker-alt" style="color:var(--cor-acento);"></i> Rua do Malte, 123 - Bairro Lúpulo - Cidade</p>
+                        <p><i class="fas fa-phone" style="color:var(--cor-acento);"></i> (XX) 99999-8888</p>
+                        <p><i class="fas fa-envelope" style="color:var(--cor-acento);"></i> contato@cervejariamestra.com.br</p>
+                        <p style="margin-top: 20px;">
+                            <small>Visite nossa fábrica e bar. Aberto de Terça a Domingo, das 18h às 23h.</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (I.1 e I.2: footer) -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2025 Cervejaria Mestra. Todos os direitos reservados. | Desenvolvido para Atividade Avaliativa (4ª Unidade).</p>
+        </div>
+    </footer>
+
+    <div id="confirmationModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal(event)">&times;</span>
+            <i class="fas fa-check-circle" style="font-size: 3em; color: var(--cor-acento); margin-bottom: 10px;"></i>
+            <h3>Mensagem Enviada!</h3>
+            <p>Obrigado pelo seu contato. Recebemos sua mensagem/pedido e retornaremos em breve!</p>
+            <button class="btn" onclick="closeModal(event)" style="margin-top: 20px;">Entendido</button>
+        </div>
+    </div>
+
+
+    <script>
+       
+        const menuToggle = document.getElementById('menuToggle');
+        const mainMenu = document.getElementById('mainMenu');
+
+        if (menuToggle && mainMenu) {
+            menuToggle.addEventListener('click', () => {
+                mainMenu.classList.toggle('active');
+            });
+
+            
+            mainMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                  
+                    if (window.innerWidth < 1025) {
+                        mainMenu.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+
+        
+        const modal = document.getElementById('confirmationModal');
+
+        function openModal() {
+            modal.classList.add('is-visible');
+        }
+
+        function closeModal(event) {
+            
+            if (event && event.target === modal || event.target.classList.contains('close-btn') || event.target.classList.contains('btn')) {
+                modal.classList.remove('is-visible');
+            }
+            
+            if (!event) {
+                modal.classList.remove('is-visible');
+            }
+        }
+
+       
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.classList.contains('is-visible')) {
+                closeModal();
+            }
+        });
+
+
+       
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+            
+            
+            const form = document.getElementById('contactForm');
+            
+            openModal();
+
+      
+            form.reset();
+        }
+
+    </script>
+
+</body>
+</html>
